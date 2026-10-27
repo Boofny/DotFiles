@@ -33,6 +33,9 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON) # this fixed lsp problem
 
+# uncomment bellow set func for checking missing inlcudes
+# set(CMAKE_CXX_CLANG_TIDY clang-tidy -checks=-*,misc-include-cleaner -header-filter=${CMAKE_SOURCE_DIR}/include)  
+
 file(GLOB SOURCES src/*.cpp) # compiles ALL files in src change as needed
 
 add_executable(cmd ${SOURCES})
